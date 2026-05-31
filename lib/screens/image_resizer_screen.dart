@@ -199,7 +199,7 @@ class _ImageResizerScreenState extends State<ImageResizerScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                          _InfoPill(icon: Icons.photo_size_select_large, label: '${_originalWidth} × $_originalHeight'),
+                          _InfoPill(icon: Icons.photo_size_select_large, label: '$_originalWidth × $_originalHeight'),
                           _InfoPill(icon: Icons.storage_rounded, label: _formatBytes(_originalFileSize ?? 0)),
                         ],
                       ),
@@ -331,14 +331,14 @@ class _ImageResizerScreenState extends State<ImageResizerScreen> {
                 extra: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    _StatColumn(label: 'Before', value: '${_originalWidth}×$_originalHeight', sub: _formatBytes(_originalFileSize ?? 0)),
+                    _StatColumn(label: 'Before', value: '$_originalWidth×$_originalHeight', sub: _formatBytes(_originalFileSize ?? 0)),
                     Icon(Icons.arrow_forward_rounded, color: theme.colorScheme.primary, size: 20),
-                    _StatColumn(label: 'After', value: '${_resultWidth}×$_resultHeight', sub: _formatBytes(_resultFileSize ?? 0)),
+                    _StatColumn(label: 'After', value: '$_resultWidth×$_resultHeight', sub: _formatBytes(_resultFileSize ?? 0)),
                   ],
                 ),
                 actions: [
                   FilledButton.icon(
-                    onPressed: () => Share.shareXFiles([XFile(_resultPath!)]),
+                    onPressed: () => SharePlus.instance.share(ShareParams(files: [XFile(_resultPath!)])),
                     icon: const Icon(Icons.ios_share_rounded, size: 18),
                     label: const Text('Share'),
                   ),

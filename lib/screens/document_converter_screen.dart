@@ -196,7 +196,7 @@ class _DocumentConverterScreenState extends State<DocumentConverterScreen> {
                     label: 'Share',
                     icon: Icons.ios_share_rounded,
                     compact: true,
-                    onPressed: () => Share.shareXFiles([XFile(_resultPath!)]),
+                    onPressed: () => SharePlus.instance.share(ShareParams(files: [XFile(_resultPath!)])),
                   ),
                 ],
               ),

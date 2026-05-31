@@ -217,7 +217,7 @@ class _PhotoToDocumentScreenState extends State<PhotoToDocumentScreen> {
                 subtitle: _resultPath!.split('/').last,
                 actions: [
                   FilledButton.icon(
-                    onPressed: () => Share.shareXFiles([XFile(_resultPath!)]),
+                    onPressed: () => SharePlus.instance.share(ShareParams(files: [XFile(_resultPath!)])),
                     icon: const Icon(Icons.ios_share_rounded, size: 18),
                     label: const Text('Share'),
                   ),
